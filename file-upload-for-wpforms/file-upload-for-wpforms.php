@@ -2,7 +2,7 @@
 /*
 Plugin Name: File Upload For WPForms - Filenzo
 Description: Adds a file upload field to WPForms.
-Version: 1.1.1
+Version: 1.1.4
 Author: WPDebugLog
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -84,10 +84,18 @@ function fileupfo_admin_notice() {
         echo '<div class="updated"><p>';
 
         printf(
-        __( 'Thanks for using <a href="https://wordpress.org/plugins/file-upload-for-wpforms/" target="_blank">File Upload For WPForms</a> for over a week! 🙌 Enjoying it? Please consider a <strong>5-star rating</strong> on WordPress.  ⭐ <a href="%2$s" target="_blank">Yes, happy to!</a> | <a href="%1$s">Already did</a> | <a href="%1$s">Not yet</a>', 
-            'file-upload-for-wpforms' 
-        ),       
-        add_query_arg('fileupfo-ignore-notice', 0, admin_url()),
+            __(
+                'Thanks for using <a href="https://wordpress.org/plugins/file-upload-for-wpforms/" target="_blank">File Upload For WPForms</a> for over a week! 🙌 Enjoying it? Please consider a <strong>5-star rating</strong> on WordPress. ⭐ <a href="%2$s" target="_blank">Yes, happy to!</a> | <a href="%1$s">Already did</a> | <a href="%1$s">Not yet</a>',
+                'file-upload-for-wpforms'
+            ),
+            wp_nonce_url(
+                add_query_arg(
+                    'fileupfo-ignore-notice',
+                    0,
+                    admin_url()
+                ),
+                'fileupfo_ignore_notice'
+            ),
             'https://wordpress.org/support/plugin/file-upload-for-wpforms/reviews/'
         );
         echo "</p></div>";
@@ -95,6 +103,16 @@ function fileupfo_admin_notice() {
 }
 
 function fileupfo_view_ignore_notice() {
+
+    if ( ! isset( $_GET['fileupfo-ignore-notice'] ) && ! isset( $_GET['fileupfo-ignore-field-notice'] ) ) {
+        return;
+    }
+
+    check_admin_referer( 'fileupfo_ignore_notice' );
+
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
 
     if ( isset($_GET['fileupfo-ignore-notice']) && '0' == $_GET['fileupfo-ignore-notice'] ) {
 
