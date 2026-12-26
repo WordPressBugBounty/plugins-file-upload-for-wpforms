@@ -2,8 +2,8 @@
 Contributors: WPDebugLog
 Tags: wpforms, file upload, attachments, forms  
 Requires at least:5.6
-Tested up to: 7.1
-Stable tag: 1.1.4
+Tested up to: 7.2
+Stable tag: 1.1.5
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html 
 

@@ -147,10 +147,22 @@ class FILEUPFO_WPForms_Field_File extends WPForms_Field {
 	}
 
 	private function get_dismiss_admin_url() {
-		$scheme = is_ssl() ? 'https://' : 'http://';
-		$host = $_SERVER['HTTP_HOST'];
-		$request = $_SERVER['REQUEST_URI']; 
-		return $scheme . $host . $request . '&fileupfo-ignore-field-notice=1';
+
+		$form_id = isset( $_GET['form_id'] ) ? absint( $_GET['form_id'] ) : 0;
+
+		$url = add_query_arg(
+			array(
+				'page'                          => 'wpforms-builder',
+				'fileupfo-ignore-field-notice' => '1',
+				'view'                          => 'fields',
+				'form_id'                       => $form_id,
+			),
+			admin_url( 'admin.php' )
+		);
+
+		$nonce_url = wp_nonce_url( $url, 'fileupfo_ignore_notice' );
+
+		return esc_url( $nonce_url );
 	}
 
 	/**
